@@ -23,7 +23,7 @@ module classical_barrett_bmm #(
 )(
 	input wire [K-1:0] a,
 	input wire [K-1:0] b, 
-	output wire [K-1:0] result
+	output reg [K-1:0] result
 );
 	
 	localparam integer W = 2*K + 2;
@@ -54,13 +54,12 @@ module classical_barrett_bmm #(
 	assign t = z - mq;
 
 	// Step 8: Overflow correction
-	always_comb begin
+	always @(*) begin
 		if (t >= 2*Q)
 			result = t - 2*Q;
 		else if (t >= Q)
 			result = t - Q;
 		else
 			result = t[K-1:0];
-		end
 	end
 endmodule
